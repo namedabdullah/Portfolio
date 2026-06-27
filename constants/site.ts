@@ -7,11 +7,12 @@ export const siteConfig = {
     "Software Engineer focused on Artificial Intelligence, Full Stack Development, Mobile Applications, and Intelligent Systems.",
   location: "Lahore, Pakistan",
   url: "https://abdullahnaeem.dev",
-  email: "abdullah@example.com",
+  email: "abdullah.naeem.10.04@gmail.com",
   resumeUrl: "/resume.pdf",
+  resumePreview: "/resume-preview.svg",
   socials: {
-    github: "https://github.com/abdullahnaeem",
-    linkedin: "https://linkedin.com/in/abdullahnaeem",
+    github: "https://github.com/namedabdullah",
+    linkedin: "https://www.linkedin.com/in/abdullah-naeem-749636288/",
   },
 } as const;
 

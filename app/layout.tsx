@@ -6,6 +6,7 @@ import { PageLoader } from "@/components/shared/PageLoader";
 import { ScrollProgress } from "@/components/shared/ScrollProgress";
 import { CursorGlow } from "@/components/shared/CursorGlow";
 import { BackToTop } from "@/components/shared/BackToTop";
+import { Footer } from "@/components/shared/Footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -46,6 +47,7 @@ export default function RootLayout({
         <CursorGlow />
         <Navbar />
         {children}
+        <Footer />
         <BackToTop />
       </body>
     </html>

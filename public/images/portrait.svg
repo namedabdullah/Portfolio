@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101010"/>
+      <stop offset="1" stop-color="#0a0f1f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.7">
+      <stop stop-color="#2e7dff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#2e7dff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <circle cx="400" cy="380" r="120" fill="#161616" stroke="#ffffff" stroke-opacity="0.1"/>
+  <circle cx="400" cy="340" r="44" fill="#2a2a2a"/>
+  <path d="M300 470c0-55 45-100 100-100s100 45 100 100" fill="#2a2a2a"/>
+  <text x="400" y="640" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-size="34" font-weight="700" fill="#f5f5f5">Abdullah Naeem</text>
+  <text x="400" y="680" text-anchor="middle" font-family="Inter,sans-serif" font-size="20" fill="#71717a">Portrait placeholder — swap in /images/portrait.jpg</text>
+</svg>
