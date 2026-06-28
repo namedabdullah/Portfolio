@@ -11,6 +11,7 @@ import { GradientBorder } from "@/components/ui/GradientBorder";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { buttonVariants } from "@/components/ui/Button";
+import { BLUR_DATA_URL } from "@/lib/images";
 
 export function Resume() {
   return (
@@ -42,8 +43,10 @@ export function Resume() {
                 <Image
                   src={siteConfig.resumePreview}
                   alt="Preview of Abdullah Naeem's resume"
-                  width={1240}
-                  height={1754}
+                  width={632}
+                  height={896}
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
                   className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />

@@ -7,6 +7,7 @@ import type { Project } from "@/types";
 import { fadeInUp } from "@/lib/motion";
 import { GithubIcon } from "@/components/ui/icons/BrandIcons";
 import { Chip } from "@/components/ui/Chip";
+import { BLUR_DATA_URL } from "@/lib/images";
 
 export function ProjectCard({
   project,
@@ -35,6 +36,8 @@ export function ProjectCard({
           alt={`${project.title} preview`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          placeholder="blur"
+          blurDataURL={BLUR_DATA_URL}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent opacity-60" />

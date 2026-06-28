@@ -2,12 +2,13 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
 import type { Project } from "@/types";
 import { GithubIcon } from "@/components/ui/icons/BrandIcons";
 import { Chip } from "@/components/ui/Chip";
 import { buttonVariants } from "@/components/ui/Button";
+import { BLUR_DATA_URL } from "@/lib/images";
 
 const FIELDS: { key: keyof NonNullable<Project["caseStudy"]>; label: string }[] =
   [
@@ -22,11 +23,10 @@ export function ProjectModal({
   project,
   onClose,
 }: {
-  project: Project | null;
+  project: Project;
   onClose: () => void;
 }) {
   useEffect(() => {
-    if (!project) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -36,35 +36,33 @@ export function ProjectModal({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [project, onClose]);
+  }, [onClose]);
 
   return (
-    <AnimatePresence>
-      {project && (
-        <motion.div
-          className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto p-4 md:p-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${project.title} case study`}
-        >
-          {/* Backdrop */}
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={onClose}
-            className="fixed inset-0 -z-10 cursor-default bg-black/70 backdrop-blur-sm"
-          />
+    <motion.div
+      className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto p-4 md:p-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.title} case study`}
+    >
+      {/* Backdrop */}
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={onClose}
+        className="fixed inset-0 -z-10 cursor-default bg-black/70 backdrop-blur-sm"
+      />
 
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            className="relative my-4 w-full max-w-3xl overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-soft"
-          >
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 24, scale: 0.98 }}
+        transition={{ type: "spring", stiffness: 260, damping: 26 }}
+        className="relative my-4 w-full max-w-3xl overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-soft"
+      >
             {/* Header image */}
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <Image
@@ -72,6 +70,8 @@ export function ProjectModal({
                 alt={`${project.title} preview`}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
                 className="object-cover"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
@@ -179,7 +179,5 @@ export function ProjectModal({
             </div>
           </motion.div>
         </motion.div>
-      )}
-    </AnimatePresence>
   );
 }

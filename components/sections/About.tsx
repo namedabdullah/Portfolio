@@ -10,6 +10,7 @@ import { GradientBorder } from "@/components/ui/GradientBorder";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Counter } from "@/components/ui/Counter";
 import { Chip } from "@/components/ui/Chip";
+import { BLUR_DATA_URL } from "@/lib/images";
 
 /** Splits "3+" / "2026" into its numeric target and a trailing suffix. */
 function parseStat(value: string) {
@@ -35,10 +36,12 @@ export function About() {
           <GradientBorder>
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
               <Image
-                src="/images/portrait.svg"
+                src="/images/me.jpeg"
                 alt="Portrait of Abdullah Naeem"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
                 className="object-cover"
               />
             </div>

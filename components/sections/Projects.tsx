@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import type { Project } from "@/types";
@@ -10,7 +11,11 @@ import { cn } from "@/lib/utils";
 import { Section } from "@/components/shared/Section";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { ProjectCard } from "./projects/ProjectCard";
-import { ProjectModal } from "./projects/ProjectModal";
+
+// Modal only renders on user interaction — load it on demand.
+const ProjectModal = dynamic(() =>
+  import("./projects/ProjectModal").then((m) => m.ProjectModal),
+);
 
 export function Projects() {
   const [query, setQuery] = useState("");
@@ -104,7 +109,11 @@ export function Projects() {
         </p>
       )}
 
-      <ProjectModal project={active} onClose={() => setActive(null)} />
+      <AnimatePresence>
+        {active && (
+          <ProjectModal project={active} onClose={() => setActive(null)} />
+        )}
+      </AnimatePresence>
     </Section>
   );
 }

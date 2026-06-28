@@ -16,7 +16,8 @@
   /* Typography */
   --color-foreground: #f5f5f5;
   --color-muted: #a1a1aa;
-  --color-muted-foreground: #71717a;
+  /* Lightened from #71717a to clear WCAG AA (4.5:1) on the #050505 bg */
+  --color-muted-foreground: #8b8b94;
 
   /* Accent — electric blue → cyan */
   --color-accent: #2e7dff;
@@ -67,6 +68,14 @@ h5,
 h6 {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
+}
+
+/* Visible keyboard focus for interactive elements (0-specificity so
+   component-level focus styles still win). */
+:where(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* Selection */

@@ -8,12 +8,29 @@ export const siteConfig = {
   location: "Lahore, Pakistan",
   url: "https://abdullahnaeem.dev",
   email: "abdullah.naeem.10.04@gmail.com",
-  resumeUrl: "/resume.pdf",
-  resumePreview: "/resume-preview.svg",
+  resumeUrl: "/images/Resume.pdf",
+  resumePreview: "/images/Resume-Preview.png",
   socials: {
     github: "https://github.com/namedabdullah",
     linkedin: "https://www.linkedin.com/in/abdullah-naeem-749636288/",
   },
+  university: "COMSATS University Islamabad — Lahore Campus",
+  keywords: [
+    "Abdullah Naeem",
+    "Software Engineer",
+    "AI Developer",
+    "Full Stack Developer",
+    "Machine Learning",
+    "LLM",
+    "RAG",
+    "Knowledge Graphs",
+    "Next.js",
+    "React",
+    "React Native",
+    "Python",
+    "Lahore",
+    "Pakistan",
+  ],
 } as const;
 
 /** Primary navigation — used by navbar and footer. */
