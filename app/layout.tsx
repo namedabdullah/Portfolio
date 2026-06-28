@@ -8,6 +8,7 @@ import { CursorGlow } from "@/components/shared/CursorGlow";
 import { BackToTop } from "@/components/shared/BackToTop";
 import { Footer } from "@/components/shared/Footer";
 import { MotionProvider } from "@/components/shared/MotionProvider";
+import { ThemeScript } from "@/components/shared/theme/ThemeScript";
 import "./globals.css";
 
 const inter = Inter({
@@ -104,9 +105,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full">
+        <ThemeScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

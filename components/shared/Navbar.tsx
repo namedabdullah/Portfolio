@@ -9,6 +9,7 @@ import { navLinks, siteConfig } from "@/constants/site";
 import { useScrolled } from "@/hooks/useScrolled";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { Container } from "./Container";
+import { ThemeToggle } from "./theme/ThemeToggle";
 
 export function Navbar() {
   const scrolled = useScrolled(12);
@@ -58,7 +59,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
+                    className="absolute inset-0 -z-10 rounded-full bg-foreground/[0.08]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -69,6 +70,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             href={siteConfig.resumeUrl}
             className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-cyan px-4 py-2 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.03] md:inline-flex"
@@ -111,7 +113,7 @@ export function Navbar() {
                     className={cn(
                       "rounded-lg px-3 py-2.5 text-sm transition-colors",
                       isActive
-                        ? "bg-white/[0.06] text-foreground"
+                        ? "bg-foreground/[0.08] text-foreground"
                         : "text-muted hover:text-foreground",
                     )}
                   >

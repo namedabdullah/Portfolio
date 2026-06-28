@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import type { Project } from "@/types";
 import { projectFilters, projects } from "@/constants/projects";
-import { revealViewport, staggerContainer } from "@/lib/motion";
+import { EASE_OUT, revealViewport } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Section } from "@/components/shared/Section";
 import { SectionTitle } from "@/components/shared/SectionTitle";
@@ -86,10 +86,10 @@ export function Projects() {
       {/* Grid */}
       <motion.div
         layout
-        variants={staggerContainer(0.1)}
-        initial="hidden"
-        whileInView="visible"
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={revealViewport}
+        transition={{ duration: 0.5, ease: EASE_OUT }}
         className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3"
       >
         <AnimatePresence mode="popLayout">

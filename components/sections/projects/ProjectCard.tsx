@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, FileText } from "lucide-react";
 import type { Project } from "@/types";
-import { fadeInUp } from "@/lib/motion";
+import { EASE_OUT } from "@/lib/motion";
 import { GithubIcon } from "@/components/ui/icons/BrandIcons";
 import { Chip } from "@/components/ui/Chip";
 import { BLUR_DATA_URL } from "@/lib/images";
@@ -19,9 +19,11 @@ export function ProjectCard({
   return (
     <motion.article
       layout
-      variants={fadeInUp}
-      whileHover={{ y: -6 }}
-      transition={{ type: "spring", stiffness: 300, damping: 24 }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.32, ease: EASE_OUT }}
+      whileHover={{ y: -6, transition: { type: "spring", stiffness: 300, damping: 24 } }}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface/60 shadow-soft backdrop-blur-xl transition-colors hover:border-border-strong"
     >
       {/* Image */}

@@ -4,13 +4,13 @@ import type { TimelineItem } from "@/types";
 export const experience: TimelineItem[] = [
   {
     title: "Data Migration Executive",
-    subtitle: "ChatPandas",
+    subtitle: "ChatPandas — in collaboration with CivicPlus",
     period: "Professional Experience",
     points: [
-      "Executed end-to-end data migration across systems with a focus on accuracy and integrity.",
-      "Performed rigorous data validation to ensure consistency and eliminate discrepancies.",
-      "Led system migration efforts, mapping legacy data into modern structures.",
-      "Optimized migration processes, improving throughput and reducing manual overhead.",
+      "Specialized in migrating and managing content for U.S. Municipal Government websites, handling full-scale data migration for multiple local government sites across the United States.",
+      "Worked hands-on with CivicPlus CRM and CMS platforms to upload, update, and maintain critical municipal content — documents, department pages, news updates, and public service information.",
+      "Coordinated with project teams to ensure smooth transitions from legacy systems to CivicPlus platforms while preserving content integrity and high-quality standards.",
+      "Verified data consistency, corrected formatting issues, performed QA checks, and ensured accuracy, compliance, and accessibility standards were met.",
     ],
   },
 ];
@@ -20,7 +20,7 @@ export const education: TimelineItem[] = [
   {
     title: "BS in Computer Science",
     subtitle: "COMSATS University Islamabad — Lahore Campus",
-    period: "Expected 2026",
+    period: "Graduated 2026",
   },
   {
     title: "A Levels",

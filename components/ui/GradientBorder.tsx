@@ -16,7 +16,7 @@ export function GradientBorder({
   return (
     <div
       className={cn(
-        "rounded-2xl bg-gradient-to-br from-accent/40 via-white/10 to-accent-cyan/30 p-px",
+        "rounded-2xl bg-gradient-to-br from-accent/40 via-foreground/10 to-accent-cyan/30 p-px",
         className,
       )}
     >

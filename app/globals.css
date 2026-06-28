@@ -1,7 +1,12 @@
 @import "tailwindcss";
 
+/* Class-based dark variant (theme is toggled via a `.dark`/`.light` class
+   on <html>, not the OS preference). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ------------------------------------------------------------------ */
 /* Design tokens (Tailwind v4 CSS-first config)                        */
+/* Defaults below are the DARK theme; the .light block overrides them. */
 /* ------------------------------------------------------------------ */
 @theme {
   /* Surfaces */
@@ -38,10 +43,45 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* Light theme — overrides the dark defaults when <html> has .light     */
+/* ------------------------------------------------------------------ */
+.light {
+  color-scheme: light;
+
+  --color-background: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef0f3;
+
+  --color-border: rgba(9, 9, 11, 0.1);
+  --color-border-strong: rgba(9, 9, 11, 0.16);
+
+  --color-foreground: #0a0a0b;
+  --color-muted: #3f3f46;
+  /* #5b5b66 clears WCAG AA (>6:1) on the #f5f6f8 background */
+  --color-muted-foreground: #5b5b66;
+
+  /* Keep electric blue; darken cyan to a teal so it stays legible as text */
+  --color-accent-cyan: #0b7285;
+  --color-accent-soft: rgba(46, 125, 255, 0.12);
+
+  --shadow-soft: 0 10px 30px -14px rgba(9, 9, 11, 0.2);
+  --shadow-glow: 0 0 50px -16px rgba(46, 125, 255, 0.3);
+}
+
+/* ------------------------------------------------------------------ */
 /* Base layer                                                          */
 /* ------------------------------------------------------------------ */
 :root {
   color-scheme: dark;
+}
+
+/* Theme switching uses the View Transitions API for one smooth, composited
+   full-page crossfade (see setTheme) — no per-element color transitions,
+   which caused flicker across the blurred/translucent surfaces. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: ease;
 }
 
 * {
@@ -81,7 +121,7 @@ h6 {
 /* Selection */
 ::selection {
   background: var(--color-accent-soft);
-  color: #fff;
+  color: var(--color-foreground);
 }
 
 /* Custom scrollbar (subtle, premium) */
@@ -97,7 +137,7 @@ h6 {
   border: 3px solid var(--color-background);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--color-muted-foreground);
 }
 
 /* ------------------------------------------------------------------ */

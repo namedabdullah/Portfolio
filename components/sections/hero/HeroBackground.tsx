@@ -94,7 +94,7 @@ export function HeroBackground() {
       {PARTICLES.map((p, i) => (
         <motion.span
           key={i}
-          className="absolute rounded-full bg-white/40"
+          className="absolute rounded-full bg-foreground/30"
           style={{
             left: `${p.left}%`,
             top: `${p.top}%`,

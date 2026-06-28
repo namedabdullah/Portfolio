@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, Download, Sparkles } from "lucide-react";
+import { ArrowDown, Download, FolderGit2 } from "lucide-react";
 import { siteConfig } from "@/constants/site";
 import { fadeInUp, staggerContainer } from "@/lib/motion";
 import { Container } from "@/components/shared/Container";
@@ -63,7 +63,7 @@ export function Hero() {
                 href="#projects"
                 className={buttonVariants({ variant: "primary", size: "lg" })}
               >
-                <Sparkles className="h-4 w-4" />
+                <FolderGit2 className="h-4 w-4" />
                 View Projects
               </Link>
             </MagneticButton>
