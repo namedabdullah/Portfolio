@@ -83,6 +83,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "GitHub Actions" },
       { name: "Linux" },
       { name: "YAML" },
+      { name: "AWS" },
       { name: "Cloud Computing" },
     ],
   },

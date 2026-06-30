@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abdullah Naeem — Portfolio
+
+A premium, dark/light personal portfolio for **Abdullah Naeem**, Software Engineer focused on AI, full-stack, and intelligent systems.
+
+Built to communicate one thing: _this is an engineer who builds complete AI-powered software systems._
+
+## Tech Stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS v4** (CSS-first theming via `@theme`)
+- **Framer Motion** — animations & interactions
+- **Lucide** icons + custom brand SVGs
+- Self-hosted fonts via `next/font` — Space Grotesk (headings), Inter (body)
+
+## Features
+
+- Dark **and** light themes with a no-flash inline script + smooth View-Transitions crossfade
+- Hero with rotating titles, layered animated background (grid, gradient blobs, mouse-follow light, particles)
+- Sections: About (animated stat counters + GitHub activity), Skills, Experience & Education timelines, filterable Projects with case-study modals, Interests, Resume, Contact
+- Premium touches: page loader, scroll progress, cursor glow, magnetic buttons, tilt cards, scroll reveals, back-to-top
+- Full SEO: metadata, Open Graph / Twitter cards (generated), Schema.org `Person`, generated favicon, `robots.txt`, `sitemap.xml`
+- Accessibility: skip link, visible focus, AA contrast, `prefers-reduced-motion` honored end-to-end
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint     # eslint
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All identity, links, and content live in `constants/`:
 
-## Learn More
+- `constants/site.ts` — name, role, email, social URLs, resume path, **and `url`** (set this to your deployed domain — it drives canonical/OG/sitemap)
+- `constants/skills.ts`, `projects.ts`, `experience.ts`, `about.ts`, `interests.ts`, `socials.ts`
 
-To learn more about Next.js, take a look at the following resources:
+## Assets (in `public/`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `images/me.jpeg` — portrait
+- `images/Resume.pdf` + `images/Resume-Preview.png` — resume & preview
+- `images/projects/*` — project screenshots
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+app/            routes, layout, metadata (icon, og image, robots, sitemap, manifest)
+components/
+  ui/           primitives (Button, GlassCard, Chip, Counter, Tilt, Magnetic, ...)
+  sections/     Hero, About, Skills, Experience, Projects, ...
+  shared/       Navbar, Footer, theme, page chrome
+constants/      typed content & config
+hooks/          useScrolled, useActiveSection
+lib/            utils, motion variants, image helpers
+types/          shared TypeScript types
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Optimized for **Vercel**. Connect the GitHub repo and deploy — no extra config needed. Remember to set `siteConfig.url` to the final domain.
+
+---
+
+Designed & built by Abdullah Naeem.

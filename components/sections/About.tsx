@@ -11,6 +11,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { Counter } from "@/components/ui/Counter";
 import { Chip } from "@/components/ui/Chip";
 import { BLUR_DATA_URL } from "@/lib/images";
+import { GithubHeatmap } from "./GithubHeatmap";
 
 /** Splits "3+" / "2026" into its numeric target and a trailing suffix. */
 function parseStat(value: string) {
@@ -99,6 +100,11 @@ export function About() {
           );
         })}
       </motion.div>
+
+      {/* GitHub activity */}
+      <div className="mt-6">
+        <GithubHeatmap />
+      </div>
     </Section>
   );
 }
