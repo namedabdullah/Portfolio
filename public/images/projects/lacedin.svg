@@ -15,6 +15,6 @@
   <rect width="1200" height="750" fill="url(#g)"/>
   <rect width="1200" height="750" fill="url(#grid)"/>
   <rect width="1200" height="750" fill="url(#glow)"/>
-  <text x="64" y="380" font-family="'Space Grotesk',sans-serif" font-size="72" font-weight="700" fill="#f5f5f5">SneakerVault</text>
+  <text x="64" y="380" font-family="'Space Grotesk',sans-serif" font-size="72" font-weight="700" fill="#f5f5f5">LacedIn</text>
   <text x="66" y="430" font-family="Inter,sans-serif" font-size="26" fill="#22d3ee">MERN · Social Platform</text>
 </svg>

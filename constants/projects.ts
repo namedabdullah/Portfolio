@@ -63,13 +63,13 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "sneakervault",
-    title: "SneakerVault",
+    slug: "lacedin",
+    title: "LacedIn",
     summary: "Social platform for sneaker collectors.",
     description:
       "Social platform for sneaker collectors featuring collections, profiles, social interactions, and news.",
     tech: ["MongoDB", "Express", "React", "Node.js"],
-    image: "/images/projects/sneakervault.svg",
+    image: "/images/projects/lacedin.svg",
     github: "",
     demo: "",
     caseStudy: {
