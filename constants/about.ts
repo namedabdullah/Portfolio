@@ -2,7 +2,7 @@ import type { Stat } from "@/types";
 
 /** Intro paragraphs for the About section. */
 export const aboutParagraphs = [
-  "I'm a Computer Science student at COMSATS University Islamabad (Lahore Campus), graduating in 2026, with a deep focus on Artificial Intelligence and building complete software systems — not just interfaces.",
+  "I'm a Computer Science graduate from COMSATS University Islamabad (Lahore Campus), class of 2026, with a deep focus on Artificial Intelligence and building complete software systems — not just interfaces.",
   "I love turning real-world problems into intelligent products: pairing Large Language Models with retrieval pipelines, knowledge graphs, and scalable backends, then wrapping it all in interfaces people actually enjoy using.",
 ];
 
