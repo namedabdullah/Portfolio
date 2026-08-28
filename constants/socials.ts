@@ -34,8 +34,7 @@ export const socialLinks: SocialLink[] = [
 /** Rotating role titles shown in the hero. */
 export const heroTitles = [
   "Software Engineer",
-  "AI Developer",
+  "AI Engineer",
   "Full Stack Engineer",
-  "React Native Developer",
   "LLM Enthusiast",
 ] as const;
