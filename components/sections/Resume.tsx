@@ -44,7 +44,7 @@ export function Resume() {
                   src={siteConfig.resumePreview}
                   alt="Preview of Abdullah Naeem's resume"
                   width={677}
-                  height={857}
+                  height={877}
                   placeholder="blur"
                   blurDataURL={BLUR_DATA_URL}
                   className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
